@@ -36,10 +36,22 @@ ICT 有 927 条视频，全量蒸馏不现实。建议范围：
 
 ## 工作量估计
 
-按阶段 0–3 已完成算，剩余 4 个阶段约 **8–13 轮**（引擎映射 2–3 轮、候选评估 1–2 轮、ICT 产出落盘 2–3 轮、对比 2–4 轮）。比阿布那次（20 多轮）省，因为知识库已把蒸馏做完了一半。
+实际用时 8 轮（阶段 0–7 各 1 轮加收尾）。比估计的 8–13 轮少，因为知识库已把蒸馏做完了一半，且阶段 5 探针一次跑完七段面板。
 
-## 隔离与对比的顺序
+## 隔离与对比的顺序（已完成）
 
-用户确认 ICT 与阿布隔离做。阶段 4–6 只处理 ICT 侧：引擎映射只写 ICT 概念与引擎函数的关系，阿布侧仅引用不展开；ICT 规则溯源清单格式对齐阿布的 [规则溯源清单](../fangfangtu-price-action/references/strategy/rule-provenance.md)，每条标「ICT 原话、项目自定、未实现」。阶段 7 才做三方对比，写 ict-comparison.md 并登记差异。
+用户确认 ICT 与阿布隔离做。阶段 4–6 只处理 ICT 侧：引擎映射只写 ICT 概念与引擎函数的关系，阿布侧仅引用不展开；ICT 规则溯源清单格式对齐阿布的 [规则溯源清单](../fangfangtu-price-action/references/strategy/rule-provenance.md)，每条标「ICT 原话、项目自定、未实现」。阶段 7 做三方对比，写 [ICT-COMPARISON.md](ICT-COMPARISON.md) 并登记 12 条差异。
 
 阿布工作区在 `../fangfangtu-price-action/`（Skill）和 `../quant-backtest/`（引擎与文档），阶段 4–6 期间只读不改。
+
+## 产出清单
+
+| 文件 | 内容 |
+|---|---|
+| [TERMS.md](TERMS.md) | 11 组术语对照，社区标签单独标注 |
+| [SCOPE.md](SCOPE.md) | 288 概念三档筛选，18 直接对应 12 候选 258 登记 |
+| [DISTILLED.md](DISTILLED.md) | 18 概念蒸馏，6 已实现 12 近似 |
+| [ENGINE-MAPPING.md](ENGINE-MAPPING.md) | 30 概念引擎映射，保持/改/补/不动判定 |
+| [PHASE5-EVALUATION.md](PHASE5-EVALUATION.md) | 七候选探针，全部不加分 |
+| [ICT-PROVENANCE.md](ICT-PROVENANCE.md) | 38 条规则溯源清单 |
+| [ICT-COMPARISON.md](ICT-COMPARISON.md) | 三方对比，12 条差异登记 |
