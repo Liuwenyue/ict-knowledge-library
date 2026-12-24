@@ -22,7 +22,7 @@ The 2022 Model's setup sequence:
 4. **Market structure shift (MSS)** — the trigger step this page previously omitted. ICT's sequence requires a short-term high/low taken out with displacement: "find the nearest short term low because that right there is going to be your trigger … you have to see it go below that and displacement with the energetic move take out a short term low" (ep24 [33:30]); "you have to look for what the short-term low being broken that's your Market structure shift then you see price go up into that imbalance" (ep12 [37:16]).
 5. **FVG inside the displacement leg** — the FVG must sit between the displacement's high and low: "where does that reside between the displacement high and the displacement low … if there isn't one there you don't have a trade" (ep06 [23:55–24:25]).
 6. **Entry: limit order at the FVG edge.** ⚠ **Not "CE retest."** "put your limit order in to sell short right at that price right there or plus one pip" (ep18 [32:47]); "we're just going to use the actual candle high that would be your limit order entry" (ep20 [14:19]); "it doesn't have to completely close it if it trades up into it anywhere between here and here is good" (ep24 [36:15]). No source for "CE" or a 2025 default exists in this corpus — `consequent` has zero hits across the 40 captioned episodes.
-7. **SL: above the FVG candle or the swing high.** ⚠ **Not "beyond the swept extreme."** "where's your stop loss going to be above the high of candle number two or you can use above candle number one which creates a swing high okay whichever one you can afford" (ep06 [36:06]); "the rule is you want to use the candle that creates the fair value you got that high just above that okay one tick two ticks above that" (ep25 [43:39]); "your risk is going to be above this high" — the displacement-leg high (ep18 [32:47]).
+7. **SL: beyond the FVG candle or the swing extreme.** ⚠ **Not "beyond the swept extreme."** (Bearish quotes — mirrored below the candle 1 / candle 2 low for bullish setups): "where's your stop loss going to be above the high of candle number two or you can use above candle number one which creates a swing high okay whichever one you can afford" (ep06 [36:06]); "the rule is you want to use the candle that creates the fair value you got that high just above that okay one tick two ticks above that" (ep25 [43:39]); "your risk is going to be above this high" — the displacement-leg high (ep18 [32:47]).
 8. **Targets: liquidity first, SD projections as a how-far gauge only.** Primary target is a liquidity pool: "partials internal range external range your trade" (ep06 [45:41]); "look for a run above fourteen thousand one sixty" (ep14 [00:01], an NQ liquidity target). Standard-deviation figures describe how far a move may go, not the primary target: "the projection is -1 1/2 standard deviation and there's your low" (ep12 [32:47]).
 
 The model is **time-and-pattern combined** — both the New York killzone and the structural sequence must align.
@@ -37,7 +37,7 @@ ict_2022_model :=
     AND market_structure_shift          # short-term high/low broken with displacement — the missing step
     AND fvg_inside_displacement_leg
     AND entry_at_fvg_edge_by_limit_order   # NOT "CE"
-    AND SL_above_fvg_candle_or_swing_high  # NOT "beyond the swept extreme"
+    AND SL_beyond_fvg_candle_or_swing_extreme  # below low for longs / above high for shorts; NOT "beyond the swept extreme"
     AND TP_at_liquidity_pool               # SD projection is a how-far gauge, not the primary target
 ```
 
@@ -71,12 +71,12 @@ ict_2022_model :=
 
    1. HTF bias bullish (D, W aligned via weekly-candle read)
    2. NY session window active (07:00-10:00 forex)
-   3. M5 wicks below recent swing low (sweep)
-   4. M5 breaks a short-term low with displacement (MSS — the trigger)
-   5. FVG sits inside the displacement leg
-   6. Limit order at the FVG edge (not a CE retest)
-   7. SL above the FVG candle / swing high (not "beyond the sweep")
-   8. Target: next liquidity pool; SD projection as a how-far gauge
+   3. M5 wicks below recent swing low (sweep of SSL)
+   4. M5 breaks a short-term high upward with displacement (MSS — the trigger)
+   5. Bullish FVG sits inside the displacement leg (candle 1 high < candle 3 low)
+   6. Limit buy order at the FVG near/upper edge (not a CE retest)
+   7. SL below the FVG candle / swing low (not "beyond the sweep")
+   8. Target: next liquidity pool above; SD projection as a how-far gauge
 ```
 
 ## Timeframes
@@ -89,10 +89,10 @@ M5–H4 entry; D/W for bias.
 - D bias bullish ✓; W bias bullish ✓ (HTF check, via weekly-candle read).
 - 09:00 NY (NY forex session) ✓.
 - 08:55: M5 wicks 1.0908 (recent low SSL swept) ✓.
-- 09:05: M5 breaks the short-term low with an energetic displacement candle (MSS) ✓.
-- FVG 1.0928–1.0932 sits inside the displacement leg ✓.
-- Limit order at the FVG edge, 1.0930 ✓.
-- SL above the displacement-leg swing high, 1.0952 ✓.
+- 09:05: M5 breaks the short-term high upward with an energetic bullish displacement candle (MSS) ✓.
+- Bullish FVG 1.0928–1.0932 sits inside the displacement leg (candle 1 high 1.0928 < candle 3 low 1.0932) ✓.
+- Limit buy order at the FVG near edge, 1.0932 ✓.
+- SL below the displacement-leg swing low (candle 1 / candle 2 low), 1.0914 ✓.
 - TP: next liquidity pool above (e.g. PDH), SD used only to gauge how far the move may extend ✓.
 - All 8 steps confirmed → high-conviction execution.
 
